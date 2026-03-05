@@ -183,34 +183,50 @@ const employees = [
 ];
 
 //////////////////////1/ lọc nhan vien khong co sdt
-const employeesWithNoPhoneNumber = employees.filter(
-    (employee) => {
-        return employee.phoneNumber === null;
-    }
-)
-console.log(employeesWithNoPhoneNumber);
-///////////////////////2/ lọc nv k có email
-const employeesWithNoEmail = employees.filter(
-    (employee) => {
-        return employee.email === null;
-    }
-)
-console.log(employeesWithNoEmail);
+// const employeesWithNoPhoneNumber = employees.filter(
+//     (employee) => {
+//         return employee.phoneNumber === null;
+//     }
+// )
+// console.log(employeesWithNoPhoneNumber);
+// ///////////////////////2/ lọc nv k có email
+// const employeesWithNoEmail = employees.filter(
+//     (employee) => {
+//         return employee.email === null;
+//     }
+// )
+// console.log(employeesWithNoEmail);
 
-//////////////////////////3/ lọc nv k có sdt & email
-const employeesWithNoEmailNorPhoneNumber = employees.filter(
-    (employee) => {
-        return employee.phoneNumber === null && employee.email === null;
-    }
-)
-console.log(employeesWithNoEmailNorPhoneNumber);
+// //////////////////////////3/ lọc nv k có sdt & email
+// const employeesWithNoEmailNorPhoneNumber = employees.filter(
+//     (employee) => {
+//         return employee.phoneNumber === null && employee.email === null;
+//     }
+// )
+// console.log(employeesWithNoEmailNorPhoneNumber);
 
 // biến đổi gtri email nv khong có email -> id_position@gmail.com
+const newEmail = employees.map(
+    (employee) => employee.email === null ? 
+    `${employee.id}_${employee.position}@gmail.com`: employee.email
+);
+console.log(newEmail);
+
 // tính số tiền lương cty trả trong 1 tháng
+const totalSalary = employees.reduce((total, employee) => {
+    return total+ employee.salary;
+},0);
+console.log(totalSalary);
 
 
-
-
+//distructuring: thường dùng cho object (chỉ in ra một số value)
+// const fixedNoPhoneNumber = employees.filter((employee) => {
+//     const {phoneNumber, name} = employee;
+//     console.log(phoneNumber);
+//     return !phoneNumber;
+//     // lấy cả email và phone bị null:
+//     return !phoneNumber && !email;
+// })
 //list object
 // const employee = [
 //     {
